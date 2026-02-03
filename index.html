@@ -1,0 +1,176 @@
+nano index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-image: url("bg1.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    transition: background-image 1s ease;
+  }
+
+  .box {
+    background: rgba(0,0,0,0.6);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 400px;
+    animation: fadeIn 1s;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  button {
+    padding: 12px 30px;
+    margin: 12px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  .no {
+    background: #bbb;
+  }
+
+  .signature {
+    position: fixed;
+    bottom: 8px;
+    right: 12px;
+    font-size: 12px;
+    color: white;
+    opacity: 0.7;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .heart {
+    font-size: 70px;
+    animation: beat 0.8s infinite;
+  }
+
+  @keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  /* 🎉 confettis */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+  <h1>Will you be my Valentine? 💘</h1>
+  <button class="yes" onclick="yes()">Yes</button>
+  <button class="no" id="noBtn" onclick="no()">No</button>
+</div>
+
+<div class="signature">Maissane Meziani</div>
+
+<script>
+  let noTries = 0;
+
+  const noBtn = document.getElementById("noBtn");
+
+  // bouton NO qui fuit (2 fois)
+  noBtn.addEventListener("mouseenter", () => {
+    if (noTries < 2) {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      noTries++;
+    }
+  });
+
+  function no() {
+    if (noTries < 2) return;
+
+    document.body.style.backgroundImage = "url('bg2.jpg')";
+    document.getElementById("content").innerHTML = `
+      <h1>Bah va t'faire enculer 😭</h1>
+      <button class="yes" onclick="reset()">Je regrette mon choix</button>
+    `;
+  }
+
+  function yes() {
+    document.body.style.backgroundImage = "url('bg3.jpg')";
+    document.getElementById("content").innerHTML = `
+      <div class="heart">❤️</div>
+      <h1>He/She said yes 😍</h1>
+      <p>Valentine officielle ( LE ONE PIECE EXISTE )💕</p>
+    `;
+    confetti();
+  }
+
+  function reset() {
+    noTries = 0;
+    document.body.style.backgroundImage = "url('bg1.jpg')";
+    document.getElementById("content").innerHTML = `
+      <h1>Will you be my Valentine? 💘</h1>
+      <button class="yes" onclick="yes()">Yes</button>
+      <button class="no" id="noBtn" onclick="no()">No</button>
+    `;
+    location.reload(); // reset propre
+  }
+
+  function confetti() {
+    for (let i = 0; i < 120; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      c.style.backgroundColor =
+        ["#ff4d6d", "#ffb3c1", "#ffffff"][Math.floor(Math.random()*3)];
+      document.body.appendChild(c);
+
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+</script>
+
+</body>
+</html>
+
+
+
